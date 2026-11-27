@@ -136,6 +136,28 @@ func _region_diff(img: Image, a: Rect2, b: Rect2) -> float:
 	return total / float(n)
 
 
+## How different the same region of two screenshots is.
+func _image_diff(a: Image, b: Image, r: Rect2) -> float:
+	return _region_diff_two(a, b, r)
+
+
+func _region_diff_two(a: Image, b: Image, r: Rect2) -> float:
+	var total := 0.0
+	var n := 0
+	var sx := float(a.get_width()) / get_viewport().get_visible_rect().size.x
+	var sy := float(a.get_height()) / get_viewport().get_visible_rect().size.y
+	for i in 24:
+		for j in 24:
+			var f := r.position + r.size * Vector2((i + 0.5) / 24.0, (j + 0.5) / 24.0)
+			var px := clampi(int(f.x * sx), 0, a.get_width() - 1)
+			var py := clampi(int(f.y * sy), 0, a.get_height() - 1)
+			var ca := a.get_pixel(px, py)
+			var cb := b.get_pixel(px, py)
+			total += (absf(ca.r - cb.r) + absf(ca.g - cb.g) + absf(ca.b - cb.b)) / 3.0
+			n += 1
+	return total / float(n)
+
+
 func _tap_in_list(node_name: String) -> bool:
 	var c := await wait_for(node_name)
 	if c == null:
@@ -239,9 +261,26 @@ func run() -> void:
 	var after: StreetView = App.current.get("after")
 	var img := get_viewport().get_texture().get_image()
 	var at_green := _region_diff(img, Rect2(before.get_global_rect().position + before.prop_rect("green").position, before.prop_rect("green").size), Rect2(after.get_global_rect().position + after.prop_rect("green").position, after.prop_rect("green").size))
-	var at_station := _region_diff(img, Rect2(before.get_global_rect().position + before.prop_rect("station").position, before.prop_rect("station").size), Rect2(after.get_global_rect().position + after.prop_rect("station").position, after.prop_rect("station").size))
 	expect(at_green > 0.025, "the green looks different after the postcard (%.3f)" % at_green)
-	expect(at_green > at_station * 1.5, "more than the untouched station does (%.3f vs %.3f)" % [at_green, at_station])
+	# the cleanest measure: the same year, with and without the postcard - only what it changed may differ
+	var scroller := _scroll_parent(after)
+	if scroller != null:
+		scroller.ensure_control_visible(after)
+		await wait(0.3)
+	after.calm = true
+	var with_card: Dictionary = after.to
+	await wait_frames(3)
+	var img_with := get_viewport().get_texture().get_image()
+	after.show_town(_t().town({}, int(with_card["year"])))
+	await wait_frames(3)
+	var img_without := get_viewport().get_texture().get_image()
+	after.show_town(with_card)
+	var green_rect := Rect2(after.get_global_rect().position + after.prop_rect("green").position, after.prop_rect("green").size)
+	var station_rect := Rect2(after.get_global_rect().position + after.prop_rect("station").position, after.prop_rect("station").size)
+	var green_change := _image_diff(img_with, img_without, green_rect)
+	var station_change := _image_diff(img_with, img_without, station_rect)
+	expect(green_change > 0.03, "in 1962, the postcard's green shows plainly (%.3f)" % green_change)
+	expect(station_change < 0.005, "and the untouched station is exactly the same (%.4f)" % station_change)
 
 	step("the date dial")
 	await tap_node("PreviewButton")
