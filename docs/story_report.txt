@@ -1,0 +1,13 @@
+Postcards to Tomorrow content report: the whole story.
+
+  1950 The Green     OK    hint: "Could change: the village green" (same on both postcards); futures differ in: green; same street before: yes; A -> oak, B -> mill
+  1962 The Bridge    OK    hint: "Could change: the bridge over the brook" (same on both postcards); futures differ in: bridge; same street before: yes; A -> stone, B -> road
+  1975 The Bakery    OK    hint: "Could change: Penn's bakery" (same on both postcards); futures differ in: bakery; same street before: yes; A -> nell, B -> chain
+  1990 The Station   OK    hint: "Could change: the railway station" (same on both postcards); futures differ in: station; same street before: yes; A -> library, B -> path
+  2005 The Festival  OK    hint: "Could change: the lantern festival" (same on both postcards); futures differ in: lanterns; same street before: yes; A -> square, B -> brook
+
+  Future "The Village That Remembered": reached by 6 of the 32 paths
+  Future "The Village In Between": reached by 20 of the 32 paths
+  Future "The Town That Grew": reached by 6 of the 32 paths
+
+RESULT: every postcard says truthfully what it could change, without giving it away, and every path reaches a future

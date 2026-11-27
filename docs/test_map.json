@@ -1,0 +1,58 @@
+{
+	"title": "Postcards to Tomorrow",
+	"sweeps": [
+		{"label": "The whole story checked (content report)", "file": "docs/story_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every postcard says truthfully"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Choice text correctly predicts possible consequences without spoilers.",
+			"how": "Each postcard names the landmark it could change. For every chapter, that is exactly what differs between the two postcards' futures. Both postcards carry the same words, and those words never include either outcome.",
+			"tests": ["test_timeline.gd::test_t01_a_postcard_says_what_it_could_change_without_spoiling_how"],
+			"bot": ["both postcards say the same thing about what could change (T01)"]},
+		{"id": "T02", "text": "Selected branch persists.",
+			"tests": ["test_timeline.gd::test_t02_the_chosen_branch_persists", "test_flow.gd::test_full_screen_flow_and_state_machine", "test_timeline.gd::test_a_damaged_save_is_repaired"],
+			"bot": ["the first postcard is picked", "the pick is on disk"]},
+		{"id": "T03", "text": "Revisiting timeline does not double unlocks.",
+			"how": "Postcards and futures are collected as sets; landmarks come only from your own timeline. The same \"what if?\" played twice adds nothing the second time.",
+			"tests": ["test_timeline.gd::test_t03_revisiting_the_timeline_never_doubles_an_unlock", "test_timeline.gd::test_random_play_never_tangles_the_timelines"],
+			"bot": ["no postcard collected twice", "no future counted twice"]},
+		{"id": "T04", "text": "Alternate branch isolated.",
+			"how": "A \"what if?\" is a separate timeline that starts from a clean checkpoint: your own postcards before that chapter. Nothing sent in it can reach your own; random play across both checks this after every action.",
+			"tests": ["test_timeline.gd::test_t04_a_what_if_is_kept_apart_from_your_timeline", "test_timeline.gd::test_random_play_never_tangles_the_timelines", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["a what if, clearly marked", "the what if reaches its own ending", "your own timeline is exactly as you left it", "on disk too"]},
+		{"id": "T05", "text": "Snapshot changes are visible.",
+			"how": "In the rules, every postcard changes its landmark's state by the next chapter, and nothing else. On screen, the play-test bot compares the before and after pictures pixel by pixel where the landmark is: the change must show, and show more than an untouched landmark does.",
+			"tests": ["test_timeline.gd::test_t05_every_postcard_visibly_changes_the_street", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the green looks different after the postcard", "more than the untouched station does", "the green in 2025"]},
+		{"id": "T06", "text": "Text scales without clipping.",
+			"how": "On every screen the play-test bot visits, at every screen size and with larger text (the smallest screen included), every visible label is checked: wrapped text must show all its lines, and single-line text must fit its width. Every label and button is also at least 13 px, with a contrast of at least 4.5:1 (3:1 for large text). Postcard handwriting never goes below 17 px.",
+			"tests": ["test_kit.gd::test_larger_text_scales_fonts"],
+			"bot": ["village: no text is cut off", "writer: no text is cut off", "outcome: no text is cut off", "EndingModal: no text is cut off", "scrapbook: no text is cut off", "history: no text is cut off", "writer: every text has enough contrast"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "how": "Three guided steps: write a postcard, choose one, send it.", "bot": ["a first visit is guided", "the guide points at writing a postcard", "the guide: pick a postcard", "the guide: send it", "the guide is done"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification is sent with a postcard picked. A real call needs a device.", "bot": ["the pick is on disk"]},
+		{"case": "App background then resume", "bot": ["the pick is on disk"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A sent chapter can't be sent again; a postcard or future collected twice counts once; a closing dialog ignores taps; random presses are part of the soak.", "tests": ["test_timeline.gd::test_t02_the_chosen_branch_persists", "test_timeline.gd::test_t03_revisiting_the_timeline_never_doubles_an_unlock"], "soak": true},
+		{"case": "Swipe off-screen", "how": "The date dial clamps to its years; the soak drags touches past the edges of the screen.", "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rules hold no time at all; the years going by is a picture of a change already made, and ends where it would at any frame rate."},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_timeline.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "A finished timeline takes no more postcards; an ending is collected once.", "tests": ["test_timeline.gd::test_t02_the_chosen_branch_persists", "test_timeline.gd::test_t03_revisiting_the_timeline_never_doubles_an_unlock"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: thirty runs of two hundred random picks, sends, what-ifs opened and closed, and outcomes read across both timelines, checking after every action that your own timeline changed only by your own postcards and every what if kept its checkpoint.", "tests": ["test_timeline.gd::test_random_play_never_tangles_the_timelines"]},
+		{"case": "Branch explosion / choices feel fake (blueprint risks)", "how": "Each choice changes exactly one landmark, so 32 paths stay readable. All 32 are checked to reach an ending that counts them, with every postcard adding its own epilogue line.", "tests": ["test_timeline.gd::test_every_path_reaches_an_ending_that_reflects_it"]},
+		{"case": "Ambiguous timeline save (blueprint risk)", "how": "Your timeline and an open what if are saved separately; a what if that no longer matches your checkpoint is closed on load.", "tests": ["test_timeline.gd::test_a_damaged_save_is_repaired", "test_timeline.gd::test_t02_the_chosen_branch_persists"]}
+	],
+	"not_tested": [
+		"Play on a physical phone, and watching new players.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

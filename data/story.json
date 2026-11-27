@@ -1,0 +1,73 @@
+{
+ "_comment": "Postcards to Tomorrow. Five chapters, one landmark each; each postcard sets that landmark's future (and nothing else), so the two postcards of a chapter always touch the same thing - the 'could change' line on a card never says which choice is better. 'old' marks the postcards that keep the village's old ways; the ending counts them, and every postcard sent adds its own line to it.",
+ "village": "Thornbury",
+ "start_year": 1950,
+ "end_year": 2025,
+ "dial_step": 5,
+ "props": {
+  "green": {"name": "the village green", "short": "The green", "default": "meadow"},
+  "bridge": {"name": "the bridge over the brook", "short": "The bridge", "default": "crumbling"},
+  "bakery": {"name": "Penn's bakery", "short": "The bakery", "default": "penn"},
+  "station": {"name": "the railway station", "short": "The station", "default": "trains"},
+  "lanterns": {"name": "the lantern festival", "short": "The festival", "default": "none"}
+ },
+ "nell": {"name": "Nell", "born": 1942, "intro": "Nell, the postmaster's niece, is eight. She asks a great many questions."},
+ "chapters": [
+  {"id": "ch1", "year": 1950, "title": "The Green", "prop": "green", "to": "To the parish council",
+   "scene": "Tonight the parish council decides the fate of the village green. The mill wants it for a new yard, and the mill means work.",
+   "choices": [
+    {"id": "a", "old": true, "card": "Keep the green, and plant an oak where the children play. They'll want shade one day.", "state": "oak",
+     "outcome": "The council plants a little oak. All summer, Nell waters it from a teapot.",
+     "epilogue": "An old oak shades the green where Nell once watered a sapling from a teapot."},
+    {"id": "b", "old": false, "card": "Let the mill have the green. A village needs work more than it needs grass.", "state": "mill",
+     "outcome": "The mill builds its yard. By spring, twenty more families have work.",
+     "epilogue": "The old mill yard is a workshop now, still busy, still the heart of the place."}
+   ]},
+  {"id": "ch2", "year": 1962, "title": "The Bridge", "prop": "bridge", "to": "To the county surveyor",
+   "scene": "The stone footbridge over the brook is crumbling. The county will build a new road bridge - if the village asks for one.",
+   "choices": [
+    {"id": "a", "old": true, "card": "Mend the old bridge, stone by stone. It has carried this village for two hundred years.", "state": "stone",
+     "outcome": "Masons mend the old bridge. Nell, twenty, carves her initials under the arch.",
+     "epilogue": "The mended stone bridge still carries walkers over the brook, N.T. carved under its arch."},
+    {"id": "b", "old": false, "card": "Build the road bridge, and let the bus come all the way to the square.", "state": "road",
+     "outcome": "A wide road bridge goes in, and the red bus starts coming twice a day.",
+     "epilogue": "Buses cross the road bridge every half hour, and the square is never quiet."}
+   ]},
+  {"id": "ch3", "year": 1975, "title": "The Bakery", "prop": "bakery", "to": "To Mr Penn, the baker",
+   "scene": "Old Mr Penn is retiring, and nobody wants his bakery. A shop chain has offered to buy it.",
+   "choices": [
+    {"id": "a", "old": true, "card": "Teach Nell your recipes. She's been watching you bake since she was eight.", "state": "nell",
+     "outcome": "Mr Penn hands Nell his apron. Her first loaf is lopsided; her second sells out.",
+     "epilogue": "Nell's bakery still opens at six, and the window still smells of Mr Penn's recipes."},
+    {"id": "b", "old": false, "card": "Sell to the chain. At least the lights will stay on, and the shelves full.", "state": "chain",
+     "outcome": "A bright new shop opens. It sells everything, until very late.",
+     "epilogue": "The corner shop sells everything, all night, and nobody remembers the bakery."}
+   ]},
+  {"id": "ch4", "year": 1990, "title": "The Station", "prop": "station", "to": "To the station master",
+   "scene": "The branch line is closing. The last train leaves on Sunday, and the station will stand empty.",
+   "choices": [
+    {"id": "a", "old": true, "card": "Keep the station. Fill the waiting room with books and make it a little library.", "state": "library",
+     "outcome": "The ticket office becomes a library. Nell's children read on the old benches.",
+     "epilogue": "The station is a library, and the platform clock still keeps the time."},
+    {"id": "b", "old": false, "card": "Lift the rails and make a path to the next village, for bikes and walkers.", "state": "path",
+     "outcome": "The rails come up and a green path runs to Ashford. Cyclists come every weekend.",
+     "epilogue": "The old line is a green path, and visitors cycle in every weekend."}
+   ]},
+  {"id": "ch5", "year": 2005, "title": "The Festival", "prop": "lanterns", "to": "To Nell",
+   "scene": "Nell, grey-haired now, wants to bring back the lantern festival her mother told her about. But where?",
+   "choices": [
+    {"id": "a", "old": true, "card": "Hold it where it always was: lanterns strung across the middle of the village.", "state": "square",
+     "outcome": "Lanterns zig-zag across the street. Everyone comes out to see.",
+     "epilogue": "Every autumn, lanterns zig-zag across the street, just as they did a hundred years ago."},
+    {"id": "b", "old": false, "card": "Try something new: float the lanterns down the brook at dusk.", "state": "brook",
+     "outcome": "Hundreds of little lights drift down the brook. People come from miles around.",
+     "epilogue": "Every autumn, a river of little lights drifts down the brook - a new tradition."}
+   ]}
+ ],
+ "endings": [
+  {"id": "quiet", "min_old": 4, "title": "The Village That Remembered", "text": "Thornbury in 2025 is still a village you could find on an old postcard."},
+  {"id": "between", "min_old": 2, "title": "The Village In Between", "text": "Thornbury in 2025 is part old village, part new town, and it seems to suit everyone."},
+  {"id": "busy", "min_old": 0, "title": "The Town That Grew", "text": "Thornbury in 2025 is a busy little town, full of new faces."}
+ ],
+ "finale": "On the postbox by the green, someone has left a postcard addressed to you. It is in Nell's handwriting: \"Thank you for every one of them. - N.\""
+}

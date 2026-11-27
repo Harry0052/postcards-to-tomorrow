@@ -1,0 +1,4 @@
+{
+ "_comment": "Numbers not tied to one chapter. advance: seconds the street takes to morph from one chapter's year to the next (any tap skips it; instant with reduce motion).",
+ "advance_secs": 3.2
+}
